@@ -1,0 +1,25 @@
+[tools]
+go = "1.27.5"
+hk = "1.58.1"
+pkl = "0.33.1"
+gofumpt = "0.12.0"
+
+[env]
+HK_MISE = "1"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks.run]
+description = "Run a day"
+usage = '''
+flag "--day <day>" help="The day to run"
+flag "--test" help="Use test input"
+flag "--profile" help="Generate a cpu profile"
+'''
+run = """
+if [ -n "${usage_day:-}" ]; then set -- "$@" --day "$usage_day"; fi
+if [ "${usage_test:-false}" = "true" ]; then set -- "$@" --test; fi
+if [ "${usage_profile:-false}" = "true" ]; then set -- "$@" --profile; fi
+go run ./... "$@"
+"""

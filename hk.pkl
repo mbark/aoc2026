@@ -1,0 +1,19 @@
+amends "package://github.com/jdx/hk/releases/download/v1.58.1/hk@1.58.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v1.58.1/hk@1.58.1#/Builtins.pkl"
+
+local linters = new Mapping<String, Step> {
+    ["gofumpt"] = (Builtins.go_fumpt) { batch = true }
+}
+
+hooks {
+    ["pre-commit"] {
+        fix = true
+        stash = "patch-file"
+        steps = linters
+    }
+    ["check"] { steps = linters }
+    ["fix"] {
+        fix = true
+        steps = linters
+    }
+}
