@@ -10,7 +10,7 @@ import (
 )
 
 func GetInput(day int) string {
-	req, err := http.NewRequest("GET", fmt.Sprintf("https://adventofcode.com/2025/day/%d/input", day), nil)
+	req, err := http.NewRequest("GET", fmt.Sprintf("https://adventofcode.com/2026/day/%d/input", day), nil)
 	must(err)
 	req.Header.Set("cookie", "session="+os.Getenv("SESSION"))
 

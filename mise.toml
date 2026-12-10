@@ -10,7 +10,7 @@ HK_MISE = "1"
 [hooks]
 postinstall = "hk install --mise"
 
-[tasks.run]
+[tasks.day]
 description = "Run a day"
 usage = '''
 flag "--day <day>" help="The day to run"
